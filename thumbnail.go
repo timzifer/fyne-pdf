@@ -2,6 +2,7 @@ package pdf
 
 import (
 	"image"
+	"image/color"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
@@ -73,7 +74,7 @@ func (t *thumbnailRenderer) Refresh() {
 	if t.thumbnail.selected {
 		t.background.FillColor = theme.Color(theme.ColorNameSelection)
 	} else {
-		t.background.FillColor = nil
+		t.background.FillColor = color.Transparent
 	}
 	t.background.Refresh()
 	t.Layout(t.thumbnail.Size())
@@ -117,7 +118,7 @@ func (t *Thumbnail) CreateRenderer() fyne.WidgetRenderer {
 	t.ExtendBaseWidget(t)
 	return &thumbnailRenderer{
 		thumbnail:  t,
-		background: canvas.NewRectangle(nil),
+		background: canvas.NewRectangle(color.Transparent),
 	}
 }
 

@@ -2,6 +2,7 @@ package pdf
 
 import (
 	"fmt"
+	"image/color"
 	"strconv"
 	"strings"
 
@@ -101,7 +102,7 @@ func (d *Document) newPageEntry() fyne.CanvasObject {
 		d.updatePageEntry()
 	}
 	d.pagePosition = widget.NewLabel("")
-	width := canvas.NewRectangle(nil)
+	width := canvas.NewRectangle(color.Transparent)
 	width.SetMinSize(fyne.NewSize(pageEntryWidth, 0))
 	d.updatePageEntry()
 	return container.NewHBox(container.NewStack(width, d.pageEntry), d.pagePosition)

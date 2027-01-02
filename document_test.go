@@ -185,6 +185,19 @@ func TestDocumentLoad(t *testing.T) {
 	}
 }
 
+func TestDocumentCaptureWithThumbnails(t *testing.T) {
+	d := newTestDocument(t)
+	loadAndWait(t, d, multiPagePDF(2))
+	c := fyne.CurrentApp().Driver().CanvasForObject(d)
+	for page := range 2 {
+		d.ShowPage(page)
+		settle(d)
+		if img := c.Capture(); img == nil || img.Bounds().Empty() {
+			t.Fatalf("empty capture on page %d", page)
+		}
+	}
+}
+
 func TestDocumentReload(t *testing.T) {
 	d := newTestDocument(t)
 	loadAndWait(t, d, multiPagePDF(3))
